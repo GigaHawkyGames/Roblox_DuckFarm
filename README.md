@@ -1,82 +1,82 @@
 # 🦆 Duck Evolution (DuckFarm)
 
-> Cria o teu lago, junta patos, funde-os em patos cada vez mais raros e faz *rebirth* até chegares ao **Galaxy Duck**.
+> Build your lake, collect ducks, fuse them into rarer and rarer ducks and rebirth your way up to the **Galaxy Duck**.
 
-Jogo de progressão (*idle / tycoon*) para **Roblox**, desenvolvido em **Luau** e gerido com **Rojo** + **VS Code**.
-Estúdio: **GigaHawkyGames**.
+An idle / tycoon progression game for **Roblox**, written in **Luau** and managed with **Rojo** + **VS Code**.
+Studio: **GigaHawkyGames**.
 
-> 🤖 **Vibe coded:** este projeto foi desenvolvido com programação assistida por IA ([Claude](https://claude.com/claude-code)), a partir de descrições e iterações em vez de código escrito linha a linha. Os testes automáticos (`src/server/Tests/DuckTests.luau`) servem de rede de segurança.
+> 🤖 **Vibe coded:** this project was built with AI-assisted programming ([Claude](https://claude.com/claude-code)), from descriptions and iterations rather than hand-written line-by-line code. The automated tests (`src/server/Tests/DuckTests.luau`) act as the safety net.
 
 ---
 
-## 🎮 Como se joga
+## 🎮 How to play
 
-O ciclo principal do jogo, tal como é explicado no ecrã *How to Play*:
+The core loop, as explained by the in-game *How to Play* screen:
 
-| Passo | O que fazes |
+| Step | What you do |
 |---|---|
-| 🌊 **O Lago** | Os teus patos (e o **Pato Gigante** central) põem ovos. Apanha-os na caixa de ovos. |
-| 📥 **Deposit** | Fica em cima do **DEPOSIT** para enviar os ovos para a torre. |
-| 💰 **Collect** | A torre transforma ovos em moedas. Fica em cima do **COLLECT**. |
-| 🥚 **Incubator** | Põe uma *crate* na incubadora para chocar um pato novo. |
+| 🌊 **The Lake** | Your ducks (and the central **Big Duck**) lay eggs. Grab them from the egg box. |
+| 📥 **Deposit** | Stand on **DEPOSIT** to send your eggs to the tower. |
+| 💰 **Collect** | The tower turns eggs into coins. Stand on **COLLECT**. |
+| 🥚 **Incubator** | Put a crate in the incubator to hatch a new duck. |
 
-### Sistemas principais
+### Main systems
 
-- **Evolução de patos** – 43 patos, do *Original Duck* ao *Galaxy Duck* (Rubber, Mud, Bee, Ninja, Wizard, Dragon, Angel…). Funde **3 patos iguais** para subir de nível.
-- **Pato Gigante** – o pato central (maior e com ovos maiores) transforma-se ao evoluir e é a única fonte de *crates*.
-- **Mystery Crates** – cada *crate* tem o tier de um pato e dá o pato desse tier ou um dos 3 abaixo, com probabilidades ponderadas e *pity timer*.
-- **Rebirth** – até **27 rebirths**; reinicia moedas e patos em troca de **Golden Feathers** e bónus permanentes. A partir do rebirth 16 desbloqueia o **Sky Pond** (um segundo lago).
-- **Upgrades permanentes** – Egg Storage, Production Speed, Egg Value, Golden Luck, Crate Drops, Incubator Speed, Processor Boost, Bulk Buy, Offline Earnings, Walk Speed, Crate Backpack, Rebirth Head Start, Feather Multiplier…
-- **Ganhos offline** – continuas a ganhar moedas enquanto estás fora (até 2 horas).
-- **Recompensas diárias, roda da sorte, códigos, índice de patos e tempo de jogo.**
-- **Leaderboards** – quadros no ilhéu central (OrderedDataStore, partilhados entre servidores).
-- **Loja Robux** – Game Passes (x2 Coins, x2 Eggs, Auto Collect, Auto Coins, Auto Transform, Buy Max), pacotes de moedas, *boosts* e *spins*.
-- **Dia e noite** com iluminação local, efeitos sonoros e UI feita em código.
+- **Duck evolution** – 43 ducks, from the *Original Duck* to the *Galaxy Duck* (Rubber, Mud, Bee, Ninja, Wizard, Dragon, Angel…). Fuse **3 identical ducks** to level up.
+- **Big Duck** – the central duck (larger, with bigger eggs) transforms as it evolves and is the only source of *crates*.
+- **Mystery Crates** – each crate has a duck tier and gives that tier or one of the 3 below it, with weighted odds and a *pity timer*.
+- **Rebirth** – up to **27 rebirths**; resets coins and ducks in exchange for **Golden Feathers** and permanent bonuses. From rebirth 16 you unlock the **Sky Pond** (a second lake).
+- **Permanent upgrades** – Egg Storage, Production Speed, Egg Value, Golden Luck, Crate Drops, Incubator Speed, Processor Boost, Bulk Buy, Offline Earnings, Walk Speed, Crate Backpack, Rebirth Head Start, Feather Multiplier…
+- **Offline earnings** – keep earning coins while you are away (up to 2 hours).
+- **Daily rewards, lucky wheel, codes, duck index and playtime rewards.**
+- **Leaderboards** – boards on the central island (OrderedDataStore, shared across servers).
+- **Robux shop** – Game Passes (x2 Coins, x2 Eggs, Auto Collect, Auto Coins, Auto Transform, Buy Max), coin packs, boosts and spins.
+- **Day/night cycle** with local lighting, sound effects and a UI built entirely in code.
 
 ---
 
-## 🗂️ Estrutura do projeto
+## 🗂️ Project structure
 
 ```
 DuckFarm/
-├── default.project.json      # mapeamento Rojo → Roblox
+├── default.project.json      # Rojo → Roblox mapping
 ├── exe/
-│   └── DuckFarm.rbxl         # cópia completa do jogo (mapa, modelos, UI) – cópia de segurança
+│   └── DuckFarm.rbxl         # full copy of the game (map, models, UI) – backup
 └── src/
     ├── server/               # → ServerScriptService
-    │   ├── GameServer.server.luau     # lógica principal, dados, economia, compras
-    │   ├── DayNight.server.luau       # ciclo dia/noite
-    │   ├── Leaderboards.server.luau   # quadros de classificação
+    │   ├── GameServer.server.luau     # main logic, data, economy, purchases
+    │   ├── DayNight.server.luau       # day/night cycle
+    │   ├── Leaderboards.server.luau   # leaderboards
     │   ├── ShopDoors.server.luau
-    │   └── Tests/DuckTests.luau       # testes automáticos de balanceamento/regras
+    │   └── Tests/DuckTests.luau       # automated balance/rules tests
     ├── client/               # → StarterPlayer.StarterPlayerScripts
     │   ├── MainUI, GameClient, CrateMenu, CrateBackpack, CrateFX
     │   ├── GuideArrows, TransformArrow, IndexReveal, DiscoveryToast
     │   └── LocalDayNight, SoundFX, PadEffects, BigDuckFX, EggMultSign, TestPanel
     ├── shared/               # → ReplicatedStorage.Shared
-    │   ├── DuckConfig.luau    # ⚙️ balanceamento: preços, upgrades, rebirth, loja
-    │   ├── CrateConfig.luau   # probabilidades das crates
+    │   ├── DuckConfig.luau    # ⚙️ balance: prices, upgrades, rebirth, shop
+    │   ├── CrateConfig.luau   # crate odds
     │   ├── DuckOutfits / EggModels / DuckFX / Sounds / HowToPlay
-    └── tools/                # → ServerStorage.Tools (construtores de cenário e ferramentas)
+    └── tools/                # → ServerStorage.Tools (scene builders and tools)
 ```
 
-> O **mapa, modelos, UI e assets** (Workspace, `ReplicatedStorage.Assets`, `HowToModels`, etc.) continuam no Roblox Studio. O Rojo gere apenas o **código**; o resto está guardado em `exe/DuckFarm.rbxl`.
+> The **map, models, UI and assets** (Workspace, `ReplicatedStorage.Assets`, `HowToModels`, etc.) stay in Roblox Studio. Rojo only manages the **code**; everything else is backed up in `exe/DuckFarm.rbxl`.
 
-### 💾 Cópia de segurança do jogo
+### 💾 Game backup
 
-Depois de alterações no mapa, modelos ou UI: no Studio faz **File → Download a Copy**, substitui `exe/DuckFarm.rbxl` e faz commit. Para recuperar o jogo, abre esse ficheiro no Studio.
+After changing the map, models or UI: in Studio choose **File → Download a Copy**, replace `exe/DuckFarm.rbxl` and commit. To recover the game, open that file in Studio.
 
 ---
 
-## 🛠️ Desenvolvimento
+## 🛠️ Development
 
-### Requisitos
+### Requirements
 
 - [Roblox Studio](https://create.roblox.com/)
-- [VS Code](https://code.visualstudio.com/) com as extensões **Rojo** (`evaera.vscode-rojo`) e **Luau Language Server** (`JohnnyMorganz.luau-lsp`)
-- [Rojo 7.x](https://rojo.space/) e o plugin Rojo no Studio
+- [VS Code](https://code.visualstudio.com/) with the **Rojo** (`evaera.vscode-rojo`) and **Luau Language Server** (`JohnnyMorganz.luau-lsp`) extensions
+- [Rojo 7.x](https://rojo.space/) and the Rojo plugin for Studio
 
-### Arrancar
+### Getting started
 
 ```powershell
 git clone git@github.com:GigaHawkyGames/Roblox_DuckFarm.git
@@ -84,43 +84,46 @@ cd Roblox_DuckFarm
 rojo serve
 ```
 
-1. Abre o jogo no Roblox Studio.
-2. Na barra de plugins, clica em **Rojo → Connect**.
-3. Edita os ficheiros em `src/` no VS Code. As alterações aparecem no Studio em tempo real.
+1. Open the game in Roblox Studio (open `exe/DuckFarm.rbxl` to get the full map and assets).
+2. In the plugins bar, click **Rojo → Connect**.
+3. Edit the files in `src/` in VS Code. Changes show up in Studio in real time.
 
-### Gerar um ficheiro de place
+### Build a place file
 
 ```powershell
 rojo build -o DuckFarm.rbxl
 ```
 
-### Balanceamento
+> `rojo build` only produces the code, without the map. Use `exe/DuckFarm.rbxl` as the starting point.
 
-Quase todos os números do jogo (preços, custos de upgrades, probabilidades, rebirths, loja) estão em
-[`src/shared/DuckConfig.luau`](src/shared/DuckConfig.luau) e [`src/shared/CrateConfig.luau`](src/shared/CrateConfig.luau).
+### Balancing
 
----
-
-## ⚠️ Notas importantes
-
-- O jogo grava com `DataStoreService` (`DuckEvolution_v<SAVE_VERSION>`). **Mudar `Config.SAVE_VERSION` faz todos os jogadores recomeçarem.**
-- O Studio guarda ainda muitos scripts de *backup* (`*_backup`) em `ServerStorage`. Foram deixados **fora** deste repositório de propósito.
-- Os modelos `ProcessorUpgrade/*.rbxm` em `src/tools/` são binários exportados pelo Rojo.
+Almost every number in the game (prices, upgrade costs, odds, rebirths, shop) lives in
+[`src/shared/DuckConfig.luau`](src/shared/DuckConfig.luau) and [`src/shared/CrateConfig.luau`](src/shared/CrateConfig.luau).
 
 ---
 
-## ✅ Testes
+## ⚠️ Important notes
 
-O jogo tem testes automáticos (423 verificações: economia, rebirth, crates, saves, loja…). No Studio, em Play, no servidor:
+- The game saves with `DataStoreService` (`DuckEvolution_v<SAVE_VERSION>`). **Changing `Config.SAVE_VERSION` makes every player start over.**
+- Studio also holds many *backup* scripts (`*_backup`) in `ServerStorage`. They were deliberately left **out** of this repository.
+- The `ProcessorUpgrade/*.rbxm` models in `src/tools/` are binaries exported by Rojo.
+- Rojo syncs files to Studio in one direction only: deleting a file here does **not** delete the script in Studio, and edits made to scripts inside Studio do **not** come back. Edit code in VS Code only.
+
+---
+
+## ✅ Tests
+
+The game has automated tests (423 checks: economy, rebirth, crates, saves, shop…). In Studio, in Play mode, on the server:
 
 ```lua
 local hook = game.ServerStorage.TestHook
 hook:Invoke("start", "all")
-print(hook:Invoke("result")) -- repetir até terminar com "DONE"
+print(hook:Invoke("result")) -- repeat until it ends with "DONE"
 ```
 
 ---
 
-## 📄 Licença
+## 📄 License
 
-Projeto privado de **GigaHawkyGames**. Todos os direitos reservados.
+Private project of **GigaHawkyGames**. All rights reserved.
