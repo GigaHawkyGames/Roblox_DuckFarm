@@ -1,0 +1,9 @@
+﻿*.rbxl.lock
+*.rbxlx.lock
+sourcemap.json
+Packages/
+.vscode/settings.json
+# Ficheiros de place soltos ficam fora do Git; so exe/DuckFarm.rbxl e versionado
+*.rbxl
+*.rbxlx
+!exe/DuckFarm.rbxl
